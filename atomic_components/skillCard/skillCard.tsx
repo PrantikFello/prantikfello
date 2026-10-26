@@ -156,13 +156,13 @@ export const SkillCard: React.FC<SkillCardProps> = ({
             {skillList.map((name, index) => (
               <li
                 key={`${name}-${index}`}
-                className="flex items-center gap-2 text-alpha-12"
+                className="flex items-center gap-1 text-alpha-12"
               >
                 <span
                   className="h-1 w-1 shrink-0 rounded-full bg-accent-beta md:h-2 md:w-2"
                   aria-hidden="true"
                 />
-                <span className="truncate text-[10px] md:text-[15px]">{name}</span>
+                <span className="truncate text-[9px] md:text-[13px]">{name}</span>
               </li>
             ))}
           </ul>

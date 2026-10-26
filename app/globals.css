@@ -121,13 +121,13 @@
 
 @layer base {
   * {
-    border-color: var(--border);
+    border-color: var(--border);    font-family: 'JetBrains Mono', monospace, "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   }
 
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: var(--font-sans), "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'JetBrains Mono', monospace, "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   }
 
   a {

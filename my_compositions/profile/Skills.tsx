@@ -5,10 +5,10 @@ import techStack from "@/public/josn/techStack.json"
 
 export default function Skills() {
     return (
-        <section className="relative overflow-hidden">
-            <div className="absolute p-(--adaptive-padding) w-full">
-                <h3 className="my-3 text-md md:text-xl font-bold">TECHSTACK -/^V</h3>
-                <div className="w-full">
+        <section className="relative overflow-hidden" >
+            <div className="absolute  w-full">
+                <h3 className="w-full text-center text-md font-bold">TECHSTACK -/^V</h3>
+                <div className="w-full ">
                     <SkillCardIterator data={techStack} />
 
                 </div >

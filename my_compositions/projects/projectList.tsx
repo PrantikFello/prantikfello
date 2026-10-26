@@ -13,7 +13,7 @@ export const ProjectList: React.FC<ProjectListProps> = ({
 }) => {
   if (!projects || projects.length === 0) {
     return (
-      <div className="p-8 text-center text-sm text-beta-5 bg-alpha-1 border border-alpha-6 rounded-xl">
+      <div className="p-3 text-center text-sm text-beta-5 bg-alpha-1 border border-alpha-6 rounded-xl">
         {emptyMessage}
       </div>
     );

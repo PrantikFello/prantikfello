@@ -107,7 +107,7 @@ const OrbitBadge = memo(function OrbitBadge({
 
 export function GenericTechOrbit({
   data,
-  baseRadiusStep = 75,
+  baseRadiusStep = 60, // Reduced from 75 by 20%
   className,
   onItemClick,
   onCenterClick,
@@ -117,17 +117,19 @@ export function GenericTechOrbit({
   const resolvedOrbits = useMemo(() => {
     if (!data?.orbits?.length) return [];
     return data.orbits.map((layer, index) => {
-      const radius = layer.radius ?? (index + 1) * baseRadiusStep + 40;
+      // Scaled down radius calculation by 20% (0.8 multiplier on base offset and step)
+      const radius = (layer.radius !== undefined ? layer.radius * 0.8 : (index + 1) * baseRadiusStep + 32);
       const speed = Math.max(layer.speed ?? 1 / (index + 1), 0.001);
       const duration = (layer.duration ?? 24) / speed;
       const reverse = layer.reverse ?? index % 2 !== 0;
+      const iconSize = Math.round((layer.iconSize ?? 36) * 0.8); // Reduced icon node size by 20%
 
       return {
         ...layer,
         radius,
         duration,
         reverse,
-        iconSize: layer.iconSize ?? 36,
+        iconSize,
         path: layer.path ?? true,
       };
     });
@@ -135,20 +137,20 @@ export function GenericTechOrbit({
 
   const maxRadius = useMemo(() => {
     return resolvedOrbits.length
-      ? Math.max(...resolvedOrbits.map((o) => o.radius), 160)
-      : 200;
+      ? Math.max(...resolvedOrbits.map((o) => o.radius), 128)
+      : 160;
   }, [resolvedOrbits]);
 
   if (!data) {
     return (
-      <div className="flex min-h-96 w-full flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-neutral-300 p-8 text-center dark:border-neutral-800">
+      <div className="flex min-h-80 w-full flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-neutral-300 p-8 text-center dark:border-neutral-800">
         <AlertCircle className="size-8 text-rose-500" />
         <p className="text-sm font-medium text-rose-500">No orbit configuration provided.</p>
       </div>
     );
   }
 
-  const containerDimension = (maxRadius + 60) * 2;
+  const containerDimension = (maxRadius + 48) * 2;
 
   return (
     <div
@@ -169,7 +171,7 @@ export function GenericTechOrbit({
           type="button"
           onClick={onCenterClick}
           title={data.centerButton?.tooltip ?? "Center Core"}
-          className="group relative flex size-14 items-center justify-center rounded-full border border-neutral-200 bg-white shadow-xl transition-all duration-300 hover:scale-110 hover:border-primary/50 hover:shadow-primary/20 hover:shadow-2xl active:scale-95"
+          className="group relative flex size-11 items-center justify-center rounded-full border border-neutral-200 bg-white shadow-xl transition-all duration-300 hover:scale-110 hover:border-primary/50 hover:shadow-primary/20 hover:shadow-2xl active:scale-95"
           aria-label={data.centerButton?.label ?? "Center"}
         >
           <span className="absolute -inset-1.5 -z-10 rounded-full bg-primary/20 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100" />
@@ -177,14 +179,14 @@ export function GenericTechOrbit({
             <img
               src={data.centerButton.iconUrl}
               alt="Center Icon"
-              className="size-6 object-contain"
+              className="size-5 object-contain"
             />
           ) : (
-            <Terminal className="size-6 text-neutral-900 transition-transform duration-300 group-hover:scale-110 group-hover:text-primary" />
+            <Terminal className="size-5 text-neutral-900 transition-transform duration-300 group-hover:scale-110 group-hover:text-primary" />
           )}
         </button>
         {data.centerButton?.label && (
-          <span className="mt-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground select-none">
+          <span className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground select-none">
             {data.centerButton.label}
           </span>
         )}
