@@ -34,16 +34,18 @@
     "version": "v0.1.0",
     "repoUrl": "https://github.com/PrantikFello/khagarpur.com",
     "isPublic": false,
-    "webpageUrl": "https://khagarpur-com.khagarpur.workers.dev",
+    "webpageUrl": "https://www.khagarpur.workers.dev",
     "updatedAt": "2026-08-20T10:00:00Z",
     "techStack": [
       {
         "name": "JS",
         "category": "language"
-      },{
+      },
+      {
         "name": "TS",
         "category": "language"
-      },{
+      },
+      {
         "name": "Tailwind",
         "category": "language"
       },

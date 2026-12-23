@@ -7,9 +7,9 @@ interface ProjectListProps {
   emptyMessage?: string;
 }
 
-export const ProjectList: React.FC<ProjectListProps> = ({ 
-  projects, 
-  emptyMessage = "No projects found." 
+export const ProjectList: React.FC<ProjectListProps> = ({
+  projects,
+  emptyMessage = "No projects found."
 }) => {
   if (!projects || projects.length === 0) {
     return (

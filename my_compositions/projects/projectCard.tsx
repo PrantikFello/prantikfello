@@ -1,12 +1,12 @@
 import React from 'react';
-import { 
-  FolderGit2, 
-  Lock, 
-  ExternalLink, 
-  Download, 
-  Globe, 
-  Calendar, 
-  Tag 
+import {
+  FolderGit2,
+  Lock,
+  ExternalLink,
+  Download,
+  Globe,
+  Calendar,
+  Tag
 } from 'lucide-react';
 import { ProjectData } from './projectTypes';
 
@@ -21,9 +21,9 @@ const formatDate = (isoString: string): string => {
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   return (
-    <article className="h-min group relative flex flex-col justify-between p-5 bg-alpha-3 border border-alpha-6 rounded-xl transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-alpha-7 hover:shadow-lg hover:shadow-beta/5 text-beta-2 overflow-hidden">
+    <article className="h-min m-8 group relative flex flex-col justify-between p-5 bg-alpha-3/30  backdrop-blur-2xl border border-alpha-6 rounded-xl transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-alpha-7 hover:shadow-lg hover:shadow-beta/5 text-beta-2 overflow-hidden">
       {/* Subtle ambient hover glow */}
-      <div 
+      <div
         className="absolute -inset-px rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
         style={{
           background: 'radial-gradient(350px circle at 50% 0%, var(--color-accent-alpha) / 0.08, transparent 70%)'
